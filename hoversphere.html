@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Hoversphere</title>
+
+  <style>
+    html, body {
+      margin: 0;
+      min-height: 100%;
+    }
+
+    body {
+      background-color: #000000;
+      background-image: url("hoverspherebg.jpg");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      min-height: 100vh;
+    }
+
+    .menubar-horizontal {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 16px;
+      padding-left: 40px;
+      padding-top: 30px;
+      padding-right: 40px;
+    }
+
+    .hoversphere-menu-ui {
+      display: inline-block;
+      border: 1px solid #ffffff00;
+      background: #11111100;
+      color: #ffffff;
+      font-size: 27px;
+      outline: none;
+      font-family: "Trebuchet MS", sans-serif;
+      font-weight: bold;
+      letter-spacing: 10px;
+    }
+
+    .options-menu-ui {
+      display: inline-block;
+      border: 1px solid #ffffff00;
+      background: #11111100;
+      color: #ffffff;
+      font-size: 15px;
+      outline: none;
+      font-family: "Trebuchet MS", sans-serif;
+      font-weight: bold;
+      letter-spacing: 2px;
+      padding-top: 4px;
+    }
+
+    .options-group {
+  margin-left: auto;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding-left: 30px;
+}
+
+
+  </style>
+</head>
+<body>
+
+  <div class="menubar-horizontal">
+    <label class="hoversphere-menu-ui">Hoversphere</label>
+    <div class="options-group">
+      <label class="options-menu-ui">Mission</label>
+      <label class="options-menu-ui">Updates</label>
+      <label class="options-menu-ui">Our Vehicle</label>
+      <label class="options-menu-ui">AutoHover</label>
+      <label class="options-menu-ui">Contact</label>
+    </div>
+  </div>
+
+</body>
+</html>
