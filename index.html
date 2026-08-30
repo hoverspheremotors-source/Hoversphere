@@ -1,0 +1,1456 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+
+  <!-- Makes the website scale correctly on phones/tablets -->
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>HoverSphere</title>
+
+  <style>
+
+    /* =========================================================
+       GLOBAL RESET
+    ========================================================= */
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+
+      width: 100%;
+      min-width: 280px;
+
+      min-height: 100%;
+    }
+
+    body {
+      width: 100vw;
+      min-height: 100vh;
+
+      background-color: #000000;
+
+      background-image: url("hoverspherebg.jpg");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+
+      background-attachment: fixed;
+
+      overflow-x: hidden;
+
+      font-family: "Trebuchet MS", sans-serif;
+    }
+
+
+    /* =========================================================
+       MAIN NAVIGATION
+    ========================================================= */
+
+    .menubar-horizontal {
+
+      width: 100vw;
+
+      min-width: 280px;
+
+      height: clamp(8vh, 9vh, 12vh);
+
+      display: flex;
+
+      flex-direction: row;
+
+      align-items: center;
+
+      gap: clamp(1vw, 1.5vw, 2vw);
+
+      padding-left: clamp(3vw, 4vw, 6vw);
+
+      padding-right: clamp(3vw, 4vw, 6vw);
+    }
+
+
+    /* =========================================================
+       HOVERSPHERE LOGO
+    ========================================================= */
+
+    .hoversphere-logo {
+
+      width: clamp(5vw, 5.5vw, 7vw);
+
+      max-width: 100px;
+
+      height: auto;
+
+      display: block;
+
+      flex-shrink: 0;
+    }
+
+
+    /* =========================================================
+       HOVERSPHERE TITLE
+    ========================================================= */
+
+    .hoversphere-menu-ui {
+
+      color: #ffffff;
+
+      font-size: clamp(
+        1.2rem,
+        1.7vw,
+        2rem
+      );
+
+      line-height: 1;
+
+      letter-spacing: clamp(
+        0.25vw,
+        0.55vw,
+        0.8vw
+      );
+
+      font-weight: normal;
+
+      text-decoration: none;
+
+      white-space: nowrap;
+    }
+
+
+    /* =========================================================
+       DESKTOP NAVIGATION OPTIONS
+    ========================================================= */
+
+    .options-group {
+
+      margin-left: auto;
+
+      display: flex;
+
+      flex-direction: row;
+
+      align-items: center;
+
+      gap: clamp(
+        1vw,
+        1.5vw,
+        2vw
+      );
+
+      padding-left: clamp(
+        1vw,
+        2vw,
+        3vw
+      );
+    }
+
+
+    .options-menu-ui {
+
+      color: #ffffff;
+
+      font-size: clamp(
+        0.65rem,
+        0.85vw,
+        1rem
+      );
+
+      letter-spacing: clamp(
+        0.05vw,
+        0.15vw,
+        0.25vw
+      );
+
+      font-weight: bold;
+
+      text-decoration: none;
+
+      white-space: nowrap;
+
+      transition:
+        color 0.2s ease,
+        opacity 0.2s ease;
+    }
+
+
+    .options-menu-ui:hover {
+
+      color: #1e6fff;
+
+      opacity: 0.9;
+    }
+
+
+    /* =========================================================
+       PHONE THREE-LINE MENU BUTTON
+    ========================================================= */
+
+    .mobile-menu-button {
+
+      display: none;
+
+      width: clamp(
+        10vw,
+        12vw,
+        15vw
+      );
+
+      max-width: 70px;
+
+      height: clamp(
+        7vh,
+        8vh,
+        10vh
+      );
+
+      max-height: 55px;
+
+      padding: 0;
+
+      border: none;
+
+      background: transparent;
+
+      cursor: pointer;
+
+      flex-direction: column;
+
+      justify-content: center;
+
+      align-items: center;
+
+      gap: clamp(
+        0.8vh,
+        1vh,
+        1.3vh
+      );
+    }
+
+
+    .mobile-menu-button span {
+
+      display: block;
+
+      width: clamp(
+        7vw,
+        8vw,
+        11vw
+      );
+
+      max-width: 50px;
+
+      height: clamp(
+        0.45vh,
+        0.65vh,
+        0.8vh
+      );
+
+      min-height: 3px;
+
+      max-height: 6px;
+
+      background-color: #ffffff;
+
+      border-radius: 999px;
+    }
+
+
+    /* =========================================================
+       MOBILE POPUP BACKGROUND
+    ========================================================= */
+
+    .mobile-menu-overlay {
+
+      position: fixed;
+
+      inset: 0;
+
+      width: 100vw;
+
+      height: 100vh;
+
+      background:
+        rgba(0, 0, 0, 0.75);
+
+      display: none;
+
+      align-items: center;
+
+      justify-content: center;
+
+      z-index: 1000;
+
+      backdrop-filter: blur(8px);
+    }
+
+
+    .mobile-menu-overlay.active {
+
+      display: flex;
+    }
+
+
+    /* =========================================================
+       MOBILE POPUP BOX
+    ========================================================= */
+
+    .mobile-menu-popup {
+
+      width: min(
+        82vw,
+        420px
+      );
+
+      min-width: 250px;
+
+      max-width: 82vw;
+
+      min-height: 40vh;
+
+      max-height: 80vh;
+
+      padding:
+        clamp(4vh, 5vh, 6vh)
+        clamp(5vw, 7vw, 8vw);
+
+      background:
+        rgba(10, 10, 10, 0.97);
+
+      border:
+        1px solid
+        rgba(255, 255, 255, 0.25);
+
+      box-shadow:
+        0 0 40px
+        rgba(0, 0, 0, 0.8);
+
+      display: flex;
+
+      flex-direction: column;
+
+      justify-content: center;
+
+      position: relative;
+    }
+
+
+    /* =========================================================
+       POPUP CLOSE BUTTON
+    ========================================================= */
+
+    .mobile-menu-close {
+
+      position: absolute;
+
+      top: clamp(
+        1.5vh,
+        2vh,
+        3vh
+      );
+
+      right: clamp(
+        3vw,
+        4vw,
+        5vw
+      );
+
+      color: #ffffff;
+
+      background: transparent;
+
+      border: none;
+
+      font-size: clamp(
+        1.5rem,
+        7vw,
+        2.5rem
+      );
+
+      cursor: pointer;
+
+      line-height: 1;
+    }
+
+
+    /* =========================================================
+       POPUP TITLE
+    ========================================================= */
+
+    .mobile-menu-title {
+
+      color: #ffffff;
+
+      font-size: clamp(
+        1.3rem,
+        5vw,
+        2rem
+      );
+
+      letter-spacing: clamp(
+        0.2vw,
+        0.5vw,
+        0.8vw
+      );
+
+      margin-bottom: clamp(
+        3vh,
+        4vh,
+        5vh
+      );
+    }
+
+
+    /* =========================================================
+       POPUP OPTIONS
+    ========================================================= */
+
+    .mobile-menu-option {
+
+      display: block;
+
+      width: 100%;
+
+      color: #ffffff;
+
+      text-decoration: none;
+
+      font-size: clamp(
+        0.9rem,
+        4vw,
+        1.2rem
+      );
+
+      font-weight: bold;
+
+      letter-spacing: clamp(
+        0.1vw,
+        0.3vw,
+        0.5vw
+      );
+
+      padding-top: clamp(
+        1.5vh,
+        2vh,
+        2.5vh
+      );
+
+      padding-bottom: clamp(
+        1.5vh,
+        2vh,
+        2.5vh
+      );
+
+      border-bottom:
+        1px solid
+        rgba(255, 255, 255, 0.15);
+
+      transition:
+        color 0.2s ease,
+        padding-left 0.2s ease;
+    }
+
+
+    .mobile-menu-option:hover {
+
+      color: #1e6fff;
+
+      padding-left: 1vw;
+    }
+
+
+    /* =========================================================
+       HERO SECTION
+    ========================================================= */
+
+    .hero {
+
+      width: 100vw;
+
+      min-height:
+        calc(100vh - 9vh);
+
+      display: flex;
+
+      flex-direction: row;
+
+      align-items: center;
+
+      justify-content: space-between;
+
+      gap: clamp(
+        3vw,
+        5vw,
+        7vw
+      );
+
+      padding:
+
+        clamp(
+          4vh,
+          5vh,
+          7vh
+        )
+
+        clamp(
+          5vw,
+          6vw,
+          8vw
+        )
+
+        clamp(
+          6vh,
+          7vh,
+          9vh
+        );
+    }
+
+
+    /* =========================================================
+       LEFT SIDE OF HERO
+    ========================================================= */
+
+    .hero-left {
+
+      width: clamp(
+        30vw,
+        38vw,
+        45vw
+      );
+
+      min-width: 280px;
+
+      max-width: 600px;
+
+      display: flex;
+
+      flex-direction: column;
+
+      align-items: flex-start;
+
+      flex-shrink: 0;
+    }
+
+
+    /* =========================================================
+       HERO TITLE
+    ========================================================= */
+
+    .hero-label {
+
+      color: #ffffff;
+
+      font-size: clamp(
+        2.2rem,
+        5vw,
+        5rem
+      );
+
+      font-weight: bold;
+
+      letter-spacing: clamp(
+        0.1vw,
+        0.2vw,
+        0.4vw
+      );
+
+      line-height: 1.15;
+
+      margin-bottom: clamp(
+        3vh,
+        4vh,
+        5vh
+      );
+    }
+
+
+    /* =========================================================
+       EXPLORE BUTTON
+    ========================================================= */
+
+    .explore-btn {
+
+      background-color: #1e6fff;
+
+      color: #ffffff;
+
+      border: none;
+
+      font-family:
+        "Trebuchet MS",
+        sans-serif;
+
+      font-size: clamp(
+        0.8rem,
+        1vw,
+        1.1rem
+      );
+
+      font-weight: bold;
+
+      letter-spacing: clamp(
+        0.05vw,
+        0.1vw,
+        0.2vw
+      );
+
+      padding:
+
+        clamp(
+          1.5vh,
+          1.8vh,
+          2.2vh
+        )
+
+        clamp(
+          2.5vw,
+          3vw,
+          4vw
+        );
+
+      min-width: 120px;
+
+      max-width: 250px;
+
+      min-height: 45px;
+
+      max-height: 80px;
+
+      cursor: pointer;
+
+      transition:
+        background-color 0.2s ease,
+        transform 0.2s ease;
+    }
+
+
+    .explore-btn:hover {
+
+      background-color: #1558d6;
+
+      transform:
+        translateY(-2px);
+    }
+
+
+    /* =========================================================
+       RIGHT SIDE OF HERO
+    ========================================================= */
+
+    .hero-right {
+
+      width: min(
+        55vw,
+        800px
+      );
+
+      min-width: 0;
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: center;
+    }
+
+
+    .car-display {
+
+      width: 100%;
+
+      max-width: 800px;
+
+      height: auto;
+
+      display: block;
+    }
+
+
+    /* =========================================================
+       TABLET
+       601px - 1024px
+    ========================================================= */
+
+    @media
+      (min-width: 601px)
+      and
+      (max-width: 1024px) {
+
+      .menubar-horizontal {
+
+        height: 10vh;
+
+        padding-left: 4vw;
+
+        padding-right: 4vw;
+
+        gap: 1.5vw;
+      }
+
+
+      .hoversphere-logo {
+
+        width: 7vw;
+
+        max-width: 75px;
+      }
+
+
+      .hoversphere-menu-ui {
+
+        font-size:
+          clamp(
+            1rem,
+            2vw,
+            1.5rem
+          );
+
+        letter-spacing: 0.35vw;
+      }
+
+
+      .options-group {
+
+        gap: 1.5vw;
+
+        padding-left: 1vw;
+      }
+
+
+      .options-menu-ui {
+
+        font-size:
+          clamp(
+            0.6rem,
+            1.1vw,
+            0.8rem
+          );
+      }
+
+
+      .hero {
+
+        min-height: 90vh;
+
+        padding:
+          4vh
+          5vw
+          6vh;
+
+        gap: 4vw;
+      }
+
+
+      .hero-left {
+
+        width: 42vw;
+
+        min-width: 260px;
+      }
+
+
+      .hero-label {
+
+        font-size:
+          clamp(
+            2.3rem,
+            5vw,
+            3.8rem
+          );
+      }
+
+
+      .hero-right {
+
+        width: 48vw;
+      }
+    }
+
+
+    /* =========================================================
+       PHONE
+       280px - 600px
+    ========================================================= */
+
+    @media (max-width: 600px) {
+
+      body {
+
+        background-attachment: scroll;
+      }
+
+
+      /* -------------------------
+         PHONE HEADER
+      ------------------------- */
+
+      .menubar-horizontal {
+
+        width: 100vw;
+
+        height:
+          clamp(
+            9vh,
+            10vh,
+            12vh
+          );
+
+        padding-left: 5vw;
+
+        padding-right: 5vw;
+
+        display: flex;
+
+        justify-content: space-between;
+
+        gap: 0;
+      }
+
+
+      .hoversphere-logo {
+
+        width:
+          clamp(
+            13vw,
+            15vw,
+            18vw
+          );
+
+        max-width: 75px;
+      }
+
+
+      /* Hide desktop navigation */
+
+      .hoversphere-menu-ui {
+
+        display: none;
+      }
+
+
+      .options-group {
+
+        display: none;
+      }
+
+
+      /* Show three-bar menu */
+
+      .mobile-menu-button {
+
+        display: flex;
+      }
+
+
+      /* -------------------------
+         PHONE HERO
+      ------------------------- */
+
+      .hero {
+
+        width: 100vw;
+
+        min-height:
+          calc(100vh - 10vh);
+
+        padding:
+
+          8vh
+
+          7vw
+
+          8vh;
+
+        display: flex;
+
+        flex-direction: column;
+
+        justify-content: center;
+
+        align-items: flex-start;
+
+        gap: 5vh;
+      }
+
+
+      .hero-left {
+
+        width: 100%;
+
+        min-width: 0;
+
+        max-width: none;
+
+        align-items: flex-start;
+      }
+
+
+      .hero-label {
+
+        font-size:
+          clamp(
+            2rem,
+            10vw,
+            3.5rem
+          );
+
+        line-height: 1.08;
+
+        letter-spacing: 0.15vw;
+
+        margin-bottom: 4vh;
+      }
+
+
+      .explore-btn {
+
+        width:
+          clamp(
+            35vw,
+            45vw,
+            55vw
+          );
+
+        min-width: 130px;
+
+        max-width: 220px;
+
+        min-height: 48px;
+
+        max-height: 65px;
+
+        font-size:
+          clamp(
+            0.8rem,
+            3.5vw,
+            1rem
+          );
+      }
+
+
+      /* Hide empty vehicle area on phone */
+
+      .hero-right {
+
+        width: 100%;
+
+        min-width: 0;
+
+        display: none;
+      }
+    }
+
+
+    /* =========================================================
+       VERY SMALL PHONES
+    ========================================================= */
+
+    @media (max-width: 360px) {
+
+      .hero {
+
+        padding-left: 6vw;
+
+        padding-right: 6vw;
+      }
+
+
+      .hero-label {
+
+        font-size:
+          clamp(
+            1.8rem,
+            10vw,
+            2.5rem
+          );
+      }
+
+
+      .mobile-menu-popup {
+
+        min-width: 240px;
+      }
+    }
+
+
+    /* =========================================================
+       LANDSCAPE PHONES
+    ========================================================= */
+
+    @media
+      (max-width: 900px)
+      and
+      (orientation: landscape) {
+
+      .menubar-horizontal {
+
+        height: 15vh;
+      }
+
+
+      .hero {
+
+        min-height: 85vh;
+
+        padding-top: 5vh;
+
+        padding-bottom: 5vh;
+
+        flex-direction: row;
+
+        align-items: center;
+      }
+
+
+      .hero-left {
+
+        width: 55vw;
+      }
+
+
+      .hero-label {
+
+        font-size:
+          clamp(
+            2rem,
+            7vw,
+            3.5rem
+          );
+      }
+    }
+
+  </style>
+</head>
+
+
+<body>
+
+
+  <!-- =======================================================
+       HEADER / NAVIGATION
+  ======================================================== -->
+
+  <header class="menubar-horizontal">
+
+
+    <!-- HoverSphere Logo -->
+
+    <a href="index.html">
+
+      <img
+        class="hoversphere-logo"
+        src="hslogowhite.png"
+        alt="HoverSphere logo"
+      >
+
+    </a>
+
+
+    <!-- Desktop HoverSphere Name -->
+
+    <a
+      class="hoversphere-menu-ui"
+      href="index.html"
+    >
+      Hoversphere
+    </a>
+
+
+    <!-- =====================================================
+         DESKTOP / TABLET NAVIGATION
+    ====================================================== -->
+
+    <nav
+      class="options-group"
+      aria-label="Main navigation"
+    >
+
+      <a
+        class="options-menu-ui"
+        href="mission.html"
+      >
+        Mission
+      </a>
+
+      <a
+        class="options-menu-ui"
+        href="updates.html"
+      >
+        Updates
+      </a>
+
+      <a
+        class="options-menu-ui"
+        href="vehicle.html"
+      >
+        Our Vehicle
+      </a>
+
+      <a
+        class="options-menu-ui"
+        href="autohover.html"
+      >
+        AutoHover
+      </a>
+
+      <a
+        class="options-menu-ui"
+        href="contact.html"
+      >
+        Contact
+      </a>
+
+    </nav>
+
+
+    <!-- =====================================================
+         PHONE THREE-RECTANGLE MENU
+    ====================================================== -->
+
+    <button
+      class="mobile-menu-button"
+      id="mobileMenuButton"
+      type="button"
+      aria-label="Open navigation menu"
+      aria-controls="mobileMenu"
+      aria-expanded="false"
+    >
+
+      <span></span>
+
+      <span></span>
+
+      <span></span>
+
+    </button>
+
+  </header>
+
+
+
+  <!-- =======================================================
+       PHONE POPUP MENU
+  ======================================================== -->
+
+  <div
+    class="mobile-menu-overlay"
+    id="mobileMenu"
+    aria-hidden="true"
+  >
+
+    <div class="mobile-menu-popup">
+
+
+      <!-- Close Button -->
+
+      <button
+        class="mobile-menu-close"
+        id="mobileMenuClose"
+        type="button"
+        aria-label="Close navigation menu"
+      >
+        ×
+      </button>
+
+
+      <!-- Popup Title -->
+
+      <div class="mobile-menu-title">
+        Hoversphere
+      </div>
+
+
+      <!-- Mobile Navigation -->
+
+      <nav aria-label="Mobile navigation">
+
+
+        <a
+          class="mobile-menu-option"
+          href="mission.html"
+        >
+          Mission
+        </a>
+
+
+        <a
+          class="mobile-menu-option"
+          href="updates.html"
+        >
+          Updates
+        </a>
+
+
+        <a
+          class="mobile-menu-option"
+          href="vehicle.html"
+        >
+          Our Vehicle
+        </a>
+
+
+        <a
+          class="mobile-menu-option"
+          href="autohover.html"
+        >
+          AutoHover
+        </a>
+
+
+        <a
+          class="mobile-menu-option"
+          href="contact.html"
+        >
+          Contact
+        </a>
+
+
+      </nav>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- =======================================================
+       HERO
+  ======================================================== -->
+
+  <main class="hero">
+
+
+    <!-- Left Side -->
+
+    <div class="hero-left">
+
+
+      <div class="hero-label">
+
+        Introducing,<br>
+
+        HoverSphere
+
+      </div>
+
+
+      <!-- Explore Button -->
+
+      <button
+        class="explore-btn"
+        type="button"
+        onclick="window.location.href='vehicle.html'"
+      >
+
+        Explore
+
+      </button>
+
+
+    </div>
+
+
+
+    <!-- =====================================================
+         RIGHT SIDE / VEHICLE
+    ====================================================== -->
+
+    <div class="hero-right">
+
+      <!--
+
+        WHEN YOU HAVE YOUR VEHICLE IMAGE,
+        PUT IT HERE:
+
+        <img
+          class="car-display"
+          src="yourvehicle.png"
+          alt="HoverSphere vehicle"
+        >
+
+      -->
+
+    </div>
+
+
+  </main>
+
+
+
+  <!-- =======================================================
+       JAVASCRIPT
+  ======================================================== -->
+
+  <script>
+
+
+    /* =====================================================
+       GET ELEMENTS
+    ====================================================== */
+
+    const mobileMenuButton =
+      document.getElementById(
+        "mobileMenuButton"
+      );
+
+
+    const mobileMenu =
+      document.getElementById(
+        "mobileMenu"
+      );
+
+
+    const mobileMenuClose =
+      document.getElementById(
+        "mobileMenuClose"
+      );
+
+
+
+    /* =====================================================
+       OPEN MOBILE MENU
+    ====================================================== */
+
+    function openMobileMenu() {
+
+      mobileMenu.classList.add(
+        "active"
+      );
+
+
+      mobileMenu.setAttribute(
+        "aria-hidden",
+        "false"
+      );
+
+
+      mobileMenuButton.setAttribute(
+        "aria-expanded",
+        "true"
+      );
+
+
+      /*
+        Prevent the page behind the popup
+        from scrolling.
+      */
+
+      document.body.style.overflow =
+        "hidden";
+    }
+
+
+
+    /* =====================================================
+       CLOSE MOBILE MENU
+    ====================================================== */
+
+    function closeMobileMenu() {
+
+      mobileMenu.classList.remove(
+        "active"
+      );
+
+
+      mobileMenu.setAttribute(
+        "aria-hidden",
+        "true"
+      );
+
+
+      mobileMenuButton.setAttribute(
+        "aria-expanded",
+        "false"
+      );
+
+
+      /*
+        Restore normal page scrolling.
+      */
+
+      document.body.style.overflow =
+        "";
+    }
+
+
+
+    /* =====================================================
+       MENU BUTTON CLICK
+    ====================================================== */
+
+    mobileMenuButton.addEventListener(
+      "click",
+      openMobileMenu
+    );
+
+
+
+    /* =====================================================
+       CLOSE BUTTON CLICK
+    ====================================================== */
+
+    mobileMenuClose.addEventListener(
+      "click",
+      closeMobileMenu
+    );
+
+
+
+    /* =====================================================
+       CLICK OUTSIDE POPUP TO CLOSE
+    ====================================================== */
+
+    mobileMenu.addEventListener(
+      "click",
+      function(event) {
+
+        if (
+          event.target === mobileMenu
+        ) {
+
+          closeMobileMenu();
+
+        }
+
+      }
+    );
+
+
+
+    /* =====================================================
+       ESCAPE KEY TO CLOSE
+    ====================================================== */
+
+    document.addEventListener(
+      "keydown",
+      function(event) {
+
+        if (
+          event.key === "Escape" &&
+          mobileMenu.classList.contains(
+            "active"
+          )
+        ) {
+
+          closeMobileMenu();
+
+        }
+
+      }
+    );
+
+
+  </script>
+
+
+</body>
+
+</html>
